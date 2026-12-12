@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Biblioteca Abierta: plataforma digital de la red de bibliotecas municipales para libros, espacios de estudio, recursos académicos y actividades culturales.">
+  <title>Biblioteca Abierta — Red de Bibliotecas Municipales</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Diseño Inclusivo: enlace de salto para navegación por teclado y lectores de pantalla -->
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- =====================================================================
+       CABECERA GLOBAL Y CONTROLES DE ACCESIBILIDAD
+       ===================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">BA</span>
+        <div>
+          <p class="brand-title">Biblioteca Abierta</p>
+          <p class="brand-subtitle">Red de Bibliotecas Municipales</p>
+        </div>
+      </div>
+
+      <!-- Diseño Inclusivo (Ofrecer opciones): ajustes rápidos de lectura -->
+      <div class="a11y-toolbar" role="region" aria-label="Opciones de visualización accesible">
+        <button type="button" id="btn-contraste" class="btn btn-ghost btn-sm" aria-pressed="false">
+          Alto contraste
+        </button>
+        <button type="button" id="btn-texto-grande" class="btn btn-ghost btn-sm" aria-pressed="false">
+          A+ Texto grande
+        </button>
+      </div>
+    </div>
+
+    <!-- Arquitectura de Información: navegación funcional por segmentos -->
+    <nav class="main-nav" aria-label="Perfiles de usuario de Biblioteca Abierta">
+      <div class="container">
+        <div class="nav-tabs" role="tablist" aria-label="Seleccionar sección según perfil">
+          <button
+            type="button"
+            id="tab-estudiantes"
+            class="nav-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-estudiantes"
+            data-target="panel-estudiantes">
+            <span class="tab-kicker">Perfil 1</span>
+            <span class="tab-label">Estudiantes y Espacios</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-docentes"
+            class="nav-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-docentes"
+            data-target="panel-docentes"
+            tabindex="-1">
+            <span class="tab-kicker">Perfil 2</span>
+            <span class="tab-label">Recursos Académicos</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-ciudadanos"
+            class="nav-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-ciudadanos"
+            data-target="panel-ciudadanos"
+            tabindex="-1">
+            <span class="tab-kicker">Perfil 3</span>
+            <span class="tab-label">Actividades Culturales</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Región de anuncios globales para tecnologías de asistencia -->
+  <div id="anuncio-global" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL: TRES INTERFACES EN UN ÚNICO INDEX.HTML
+       ===================================================================== -->
+  <main id="contenido-principal" class="container main-content" tabindex="-1">
+
+    <!-- *******************************************************************
+         SEGMENTO 1: ESTUDIANTES QUE PREPARAN TRABAJOS ACADÉMICOS
+         ******************************************************************* -->
+    <section
+      id="panel-estudiantes"
+      class="segment-panel is-active"
+      role="tabpanel"
+      aria-labelledby="tab-estudiantes">
+
+      <header class="section-header">
+        <h1>Espacios de Estudio para Estudiantes</h1>
+        <p class="section-lead">
+          Busca salas por asignatura, consulta la disponibilidad en tiempo real por sede y confirma tu reserva paso a paso.
+        </p>
+      </header>
+
+      <!-- 1.1 Búsqueda simplificada por asignaturas y filtros de disponibilidad -->
+      <section class="card search-card" aria-labelledby="titulo-busqueda-est">
+        <h2 id="titulo-busqueda-est" class="card-title">Búsqueda simplificada de espacios</h2>
+        <form id="form-buscar-espacios" class="filter-grid" novalidate>
+          <div class="form-group">
+            <label for="est-asignatura">Asignatura o área de estudio</label>
+            <select id="est-asignatura" name="asignatura">
+              <option value="todas">Todas las asignaturas</option>
+              <option value="Matemáticas">Matemáticas e Ingeniería</option>
+              <option value="Historia">Historia y Humanidades</option>
+              <option value="Derecho">Derecho y Ciencias Sociales</option>
+              <option value="Literatura">Literatura y Lenguas</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="est-sede">Sede municipal</label>
+            <select id="est-sede" name="sede">
+              <option value="todas">Todas las sedes</option>
+              <option value="Sede Central">Sede Central</option>
+              <option value="Sede Norte">Sede Norte</option>
+              <option value="Sede Sur">Sede Sur</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="est-disponibilidad">Disponibilidad</label>
+            <select id="est-disponibilidad" name="disponibilidad">
+              <option value="todas">Mostrar todos</option>
+              <option value="Disponible">Solo disponibles ahora</option>
+              <option value="Pocos cupos">Con pocos cupos</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Buscar espacios</button>
+            <button type="button" id="btn-limpiar-espacios" class="btn btn-secondary">Restablecer</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 1.2 Opciones de reserva: sede, horario, capacidad y disponibilidad -->
+      <section class="card" aria-labelledby="titulo-tabla-espacios">
+        <div class="card-header-row">
+          <h2 id="titulo-tabla-espacios" class="card-title">Espacios disponibles por sede</h2>
+          <span id="contador-espacios" class="badge badge-neutral" aria-live="polite">4 espacios encontrados</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="tabla-espacios">
+            <caption class="sr-only">Listado de espacios de estudio por sede, asignatura, horario, capacidad y disponibilidad</caption>
+            <thead>
+              <tr>
+                <th scope="col">Espacio y asignatura</th>
+                <th scope="col">Sede</th>
+                <th scope="col">Horario</th>
+                <th scope="col">Capacidad</th>
+                <th scope="col">Disponibilidad</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-espacios">
+              <!-- Renderizado dinámico por JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1.3 Asistente de IA en la parte inferior con control total del usuario -->
+      <aside class="card ai-card" aria-labelledby="titulo-ia-estudiantes">
+        <div class="ai-header">
+          <div>
+            <span class="badge badge-ai">Simulación de IA</span>
+            <h2 id="titulo-ia-estudiantes" class="card-title">Asistente inteligente de espacios de estudio</h2>
+          </div>
+          <p class="ai-disclaimer">
+            Recomendación automatizada basada en tus preferencias. Tú decides si modificar, aceptar o rechazar antes de reservar.
+          </p>
+        </div>
+
+        <!-- Control del usuario: modificar criterios de la IA -->
+        <fieldset class="ai-controls">
+          <legend>Ajustar criterios de recomendación</legend>
+          <div class="filter-grid compact">
+            <div class="form-group">
+              <label for="ia-est-horario">Horario preferido</label>
+              <select id="ia-est-horario">
+                <option value="Mañana">Mañana (08:00 - 13:00)</option>
+                <option value="Tarde" selected>Tarde (14:00 - 18:00)</option>
+                <option value="Noche">Noche (18:00 - 21:00)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ia-est-capacidad">Personas en tu grupo</label>
+              <input type="number" id="ia-est-capacidad" min="1" max="12" value="4">
+            </div>
+            <div class="form-group">
+              <label for="ia-est-sede">Sede preferida</label>
+              <select id="ia-est-sede">
+                <option value="cualquiera">Cualquier sede</option>
+                <option value="Sede Central" selected>Sede Central</option>
+                <option value="Sede Norte">Sede Norte</option>
+                <option value="Sede Sur">Sede Sur</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="button" id="btn-ia-recalcular" class="btn btn-secondary">
+                Actualizar recomendación
+              </button>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Resultado explicado de la IA -->
+        <div id="ia-est-resultado" class="ai-output" aria-live="polite">
+          <!-- Renderizado por JS -->
+        </div>
+      </aside>
+
+      <!-- 1.4 Proceso de confirmación y estado de reserva (Solicitud -> Solicitud aceptada) -->
+      <section class="card status-card" aria-labelledby="titulo-estado-reserva">
+        <h2 id="titulo-estado-reserva" class="card-title">Estado de reserva</h2>
+
+        <ol class="stepper" aria-label="Progreso de la reserva">
+          <li id="paso-seleccion" class="step is-current">
+            <span class="step-num" aria-hidden="true">1</span>
+            <span class="step-text">Seleccionar espacio</span>
+          </li>
+          <li id="paso-solicitud" class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <span class="step-text">Solicitud en revisión</span>
+          </li>
+          <li id="paso-aceptada" class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <span class="step-text">Solicitud aceptada</span>
+          </li>
+        </ol>
+
+        <div id="reserva-detalle" class="status-box" aria-live="polite">
+          <p>Aún no has iniciado una solicitud. Elige un espacio de la tabla o acepta una recomendación del asistente para comenzar.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- *******************************************************************
+         SEGMENTO 2: DOCENTES E INVESTIGADORES
+         ******************************************************************* -->
+    <section
+      id="panel-docentes"
+      class="segment-panel"
+      role="tabpanel"
+      aria-labelledby="tab-docentes"
+      hidden>
+
+      <header class="section-header">
+        <h1>Recursos académicos</h1>
+        <p class="section-lead">
+          Filtra fuentes por autoría, fecha, temática y procedencia; guarda referencias verificadas y compara disponibilidad entre sedes.
+        </p>
+      </header>
+
+      <!-- 2.1 Apartado superior de búsqueda y clasificación múltiple -->
+      <section class="card search-card" aria-labelledby="titulo-busqueda-doc">
+        <h2 id="titulo-busqueda-doc" class="card-title">Búsqueda y filtrado académico</h2>
+        <form id="form-buscar-recursos" class="filter-grid" novalidate>
+          <div class="form-group">
+            <label for="doc-query">Palabra clave o título</label>
+            <input type="search" id="doc-query" placeholder="Ej. urbanismo, archivos coloniales...">
+          </div>
+
+          <div class="form-group">
+            <label for="doc-autor">Autoría</label>
+            <input type="text" id="doc-autor" placeholder="Ej. Mendoza, Quispe...">
+          </div>
+
+          <div class="form-group">
+            <label for="doc-fecha">Periodo de publicación</label>
+            <select id="doc-fecha">
+              <option value="todas">Cualquier fecha</option>
+              <option value="2023-2026">Recientes (2023 - 2026)</option>
+              <option value="2018-2022">Intermedios (2018 - 2022)</option>
+              <option value="antes-2018">Fondo anterior a 2018</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="doc-tematica">Temática</label>
+            <select id="doc-tematica">
+              <option value="todas">Todas las temáticas</option>
+              <option value="Historia Urbana">Historia Urbana</option>
+              <option value="Educación Digital">Educación Digital</option>
+              <option value="Políticas Públicas">Políticas Públicas</option>
+              <option value="Patrimonio Documental">Patrimonio Documental</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="doc-procedencia">Procedencia</label>
+            <select id="doc-procedencia">
+              <option value="todas">Todas las procedencias</option>
+              <option value="Repositorio Municipal">Repositorio Municipal</option>
+              <option value="Revista Indexada">Revista Indexada</option>
+              <option value="Fondo Histórico">Fondo Histórico</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Aplicar filtros</button>
+            <button type="button" id="btn-limpiar-recursos" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 2.2 Opciones de recursos académicos -->
+      <section class="card" aria-labelledby="titulo-resultados-doc">
+        <div class="card-header-row">
+          <h2 id="titulo-resultados-doc" class="card-title">Catálogo de resultados</h2>
+          <span id="contador-recursos" class="badge badge-neutral" aria-live="polite">4 recursos</span>
+        </div>
+
+        <div id="lista-recursos" class="resource-grid">
+          <!-- Renderizado por JS -->
+        </div>
+      </section>
+
+      <!-- 2.3 Paneles de utilidad: Referencias guardadas y Comparador entre sedes -->
+      <div class="two-col-grid">
+        <section class="card" aria-labelledby="titulo-referencias">
+          <div class="card-header-row">
+            <h2 id="titulo-referencias" class="card-title">Referencias guardadas</h2>
+            <span id="contador-guardadas" class="badge badge-info">0 guardadas</span>
+          </div>
+          <ul id="lista-guardadas" class="saved-list" aria-live="polite">
+            <li class="empty-state">Aún no has guardado referencias. Usa el botón «Guardar referencia» en cualquier recurso.</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="titulo-comparador">
+          <div class="card-header-row">
+            <h2 id="titulo-comparador" class="card-title">Comparar materiales entre sedes</h2>
+            <button type="button" id="btn-limpiar-comparador" class="btn btn-ghost btn-sm">Vaciar comparador</button>
+          </div>
+          <div class="table-responsive" id="contenedor-comparador" aria-live="polite">
+            <p class="empty-state">Selecciona «Comparar sedes» en uno o más recursos para contrastar ejemplares físicos y acceso digital.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- 2.4 Recomendación por IA con verificación de fuentes y control del usuario -->
+      <aside class="card ai-card" aria-labelledby="titulo-ia-docentes">
+        <div class="ai-header">
+          <div>
+            <span class="badge badge-ai">Simulación de IA</span>
+            <h2 id="titulo-ia-docentes" class="card-title">Recomendaciones académicas por tema de investigación</h2>
+          </div>
+          <p class="ai-disclaimer">
+            Cada sugerencia muestra su procedencia y metadatos verificables. Puedes modificar el tema, inspeccionar la fuente o rechazar resultados.
+          </p>
+        </div>
+
+        <div class="ai-inline-bar">
+          <label for="ia-doc-tema">Tema de investigación activo:</label>
+          <select id="ia-doc-tema">
+            <option value="Historia Urbana">Historia Urbana y espacio público</option>
+            <option value="Educación Digital">Educación Digital y alfabetización</option>
+            <option value="Políticas Públicas">Políticas Públicas culturales</option>
+            <option value="Patrimonio Documental">Patrimonio Documental y archivos</option>
+          </select>
+          <button type="button" id="btn-ia-doc-actualizar" class="btn btn-secondary">Actualizar sugerencias</button>
+        </div>
+
+        <div id="ia-doc-sugerencias" class="ai-suggestions-list" aria-live="polite">
+          <!-- Renderizado por JS -->
+        </div>
+      </aside>
+    </section>
+
+    <!-- *******************************************************************
+         SEGMENTO 3: CIUDADANOS INTERESADOS EN ACTIVIDADES CULTURALES
+         ******************************************************************* -->
+    <section
+      id="panel-ciudadanos"
+      class="segment-panel"
+      role="tabpanel"
+      aria-labelledby="tab-ciudadanos"
+      hidden>
+
+      <header class="section-header">
+        <h1>Actividades culturales</h1>
+        <p class="section-lead">
+          Descubre clubes de lectura, talleres y eventos gratuitos en tu comunidad. Consulta requisitos desde el inicio o busca usando el asistente de voz.
+        </p>
+      </header>
+
+      <!-- 3.1 Condiciones de inscripción visibles al inicio (Prevención de errores) -->
+      <section class="notice-banner" aria-labelledby="titulo-condiciones-inicio">
+        <h2 id="titulo-condiciones-inicio" class="notice-title">Condiciones generales de inscripción</h2>
+        <ul class="notice-list">
+          <li><strong>Acceso gratuito:</strong> Todas las actividades municipales son sin costo y abiertas a residentes y visitantes.</li>
+          <li><strong>Confirmación previa:</strong> Ninguna inscripción se procesa automáticamente; siempre confirmarás tus datos antes de cerrar tu cupo.</li>
+          <li><strong>Cancelación libre:</strong> Puedes liberar tu cupo hasta 2 horas antes del inicio para que otra persona lo aproveche.</li>
+        </ul>
+      </section>
+
+      <!-- 3.2 Apartado de búsqueda -->
+      <section class="card search-card" aria-labelledby="titulo-busqueda-cult">
+        <h2 id="titulo-busqueda-cult" class="card-title">Buscar actividades</h2>
+        <form id="form-buscar-actividades" class="filter-grid compact" novalidate>
+          <div class="form-group">
+            <label for="cult-query">Nombre o interés</label>
+            <input type="search" id="cult-query" placeholder="Ej. club de lectura, cine, taller...">
+          </div>
+          <div class="form-group">
+            <label for="cult-sede">Sede</label>
+            <select id="cult-sede">
+              <option value="todas">Todas las sedes</option>
+              <option value="Sede Central">Sede Central</option>
+              <option value="Sede Norte">Sede Norte</option>
+              <option value="Sede Sur">Sede Sur</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+            <button type="button" id="btn-limpiar-actividades" class="btn btn-secondary">Ver todas</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 3.3 Opciones de actividades culturales (Club de lectura y más) -->
+      <section class="card" aria-labelledby="titulo-lista-actividades">
+        <div class="card-header-row">
+          <h2 id="titulo-lista-actividades" class="card-title">Programación disponible</h2>
+          <span id="contador-actividades" class="badge badge-neutral" aria-live="polite">3 actividades</span>
+        </div>
+
+        <div id="grid-actividades" class="activity-grid">
+          <!-- Renderizado por JS con ilustraciones SVG accesibles -->
+        </div>
+
+        <!-- Panel de confirmación antes de inscribirse (Prevención de errores) -->
+        <div id="panel-confirmar-inscripcion" class="confirm-box" hidden aria-live="polite">
+          <!-- Renderizado por JS al pulsar Inscribirse -->
+        </div>
+      </section>
+
+      <!-- 3.4 Asistente de voz (Simulación de IA con control de micrófono, corrección y confirmación) -->
+      <aside class="card ai-card" aria-labelledby="titulo-asistente-voz">
+        <div class="ai-header">
+          <div>
+            <span class="badge badge-ai">Simulación de IA por voz</span>
+            <h2 id="titulo-asistente-voz" class="card-title">Asistente de voz para actividades culturales</h2>
+          </div>
+          <p class="ai-disclaimer">
+            El micrófono permanece desactivado por defecto. Puedes activarlo, corregir lo entendido y confirmar antes de inscribirte.
+          </p>
+        </div>
+
+        <div class="voice-controls">
+          <button type="button" id="btn-microfono" class="btn btn-primary" aria-pressed="false">
+            Activar micrófono (Simulación)
+          </button>
+          <span id="estado-microfono" class="badge badge-neutral" aria-live="polite">Micrófono desactivado</span>
+        </div>
+
+        <!-- Frases rápidas para probar la simulación sin requerir hardware de audio -->
+        <div id="voz-ejemplos" class="voice-samples" hidden>
+          <p class="small-label">Simular comando de voz:</p>
+          <div class="chip-group">
+            <button type="button" class="chip" data-frase="Busco un club de lectura por la tarde">«Busco un club de lectura por la tarde»</button>
+            <button type="button" class="chip" data-frase="Quiero un taller de escritura en Sede Norte">«Quiero un taller de escritura en Sede Norte»</button>
+            <button type="button" class="chip" data-frase="Actividades de fin de semana para familia">«Actividades de fin de semana para familia»</button>
+          </div>
+        </div>
+
+        <!-- Control del usuario: corregir instrucción antes de ejecutar -->
+        <div class="voice-transcript-box">
+          <label for="voz-transcripcion">Instrucción detectada (puedes editarla para corregirla):</label>
+          <div class="inline-input-group">
+            <input type="text" id="voz-transcripcion" placeholder="Activa el micrófono o escribe aquí tu consulta...">
+            <button type="button" id="btn-voz-interpretar" class="btn btn-secondary">Consultar asistente</button>
+          </div>
+        </div>
+
+        <div id="voz-respuesta" class="ai-output" aria-live="polite">
+          <p>Activa el micrófono o escribe una consulta para recibir una recomendación cultural.</p>
+        </div>
+      </aside>
+
+      <!-- 3.5 Alertas de actividad y apartado de ayuda sobre inscripciones (al final) -->
+      <div class="two-col-grid">
+        <section class="card" aria-labelledby="titulo-alertas">
+          <h2 id="titulo-alertas" class="card-title">Alertas de actividades</h2>
+          <p class="card-desc">Recibe avisos cuando se abran nuevos cupos o talleres en tu sede cercana.</p>
+          <form id="form-alertas" class="stack-form" novalidate>
+            <div class="form-group">
+              <label for="alerta-correo">Correo electrónico o teléfono</label>
+              <input type="text" id="alerta-correo" placeholder="nombre@ejemplo.com" required>
+            </div>
+            <fieldset class="checkbox-group">
+              <legend>Temas de interés</legend>
+              <label><input type="checkbox" name="tema-alerta" value="Club de lectura" checked> Clubes de lectura</label>
+              <label><input type="checkbox" name="tema-alerta" value="Talleres creativos"> Talleres creativos</label>
+              <label><input type="checkbox" name="tema-alerta" value="Cine y música"> Cineforo y música</label>
+            </fieldset>
+            <button type="submit" class="btn btn-primary">Activar alertas</button>
+            <div id="alerta-feedback" class="feedback-msg" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- Usabilidad: Ayuda y documentación -->
+        <section class="card" aria-labelledby="titulo-ayuda-inscripciones">
+          <h2 id="titulo-ayuda-inscripciones" class="card-title">Ayuda sobre las inscripciones</h2>
+          <p class="card-desc">Resuelve dudas frecuentes o solicita orientación personalizada.</p>
+
+          <details class="faq-item" open>
+            <summary>¿Necesito carné de biblioteca para inscribirme?</summary>
+            <p>No es obligatorio para actividades abiertas. Solo necesitas tu nombre y un medio de contacto para confirmar tu cupo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si la actividad se queda sin cupos?</summary>
+            <p>Puedes activar las alertas de actividad en el panel contiguo; si alguien libera su lugar, te avisaremos de inmediato.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo cancelo o modifico mi inscripción?</summary>
+            <p>Desde el comprobante que recibes al confirmar tu inscripción o llamando a la línea de orientación municipal: <strong>(01) 555-0190</strong>.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p><strong>Biblioteca Abierta</strong> — Red de Bibliotecas Municipales.</p>
+      <p class="footer-note">Prototipo académico en HTML5 semántico con simulaciones interactivas de IA bajo control del usuario.</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT PURO PARA NAVEGACIÓN, FILTROS Y SIMULACIONES DE IA
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         UTILIDADES GENERALES Y ACCESIBILIDAD
+         ------------------------------------------------------------------- */
+      const anuncioGlobal = document.getElementById('anuncio-global');
+      function anunciar(mensaje) {
+        anuncioGlobal.textContent = '';
+        setTimeout(() => { anuncioGlobal.textContent = mensaje; }, 40);
+      }
+
+      // Controles inclusivos: alto contraste y tamaño de texto
+      const btnContraste = document.getElementById('btn-contraste');
+      const btnTextoGrande = document.getElementById('btn-texto-grande');
+
+      btnContraste.addEventListener('click', () => {
+        const activo = document.body.classList.toggle('high-contrast');
+        btnContraste.setAttribute('aria-pressed', String(activo));
+        anunciar(activo ? 'Modo de alto contraste activado.' : 'Modo de alto contraste desactivado.');
+      });
+
+      btnTextoGrande.addEventListener('click', () => {
+        const activo = document.documentElement.classList.toggle('large-text');
+        btnTextoGrande.setAttribute('aria-pressed', String(activo));
+        anunciar(activo ? 'Tamaño de texto ampliado.' : 'Tamaño de texto estándar.');
+      });
+
+      /* -------------------------------------------------------------------
+         NAVEGACIÓN FUNCIONAL POR PESTAÑAS (WAI-ARIA TABLIST)
+         ------------------------------------------------------------------- */
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activarTab(tabSeleccionada) {
+        tabs.forEach((tab) => {
+          const esActual = tab === tabSeleccionada;
+          tab.setAttribute('aria-selected', String(esActual));
+          tab.tabIndex = esActual ? 0 : -1;
+        });
+
+        panels.forEach((panel) => {
+          const mostrar = panel.id === tabSeleccionada.dataset.target;
+          panel.hidden = !mostrar;
+          panel.classList.toggle('is-active', mostrar);
+        });
+
+        anunciar('Sección activa: ' + tabSeleccionada.textContent.trim());
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activarTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const dir = e.key === 'ArrowRight' ? 1 : -1;
+            const siguiente = tabs[(index + dir + tabs.length) % tabs.length];
+            siguiente.focus();
+            activarTab(siguiente);
+          }
+        });
+      });
+
+      /* ===================================================================
+         SEGMENTO 1: ESTUDIANTES Y ESPACIOS DE ESTUDIO
+         =================================================================== */
+      const espaciosData = [
+        {
+          id: 'esp-1',
+          nombre: 'Sala Silenciosa A2',
+          asignatura: 'Matemáticas',
+          sede: 'Sede Central',
+          horario: 'Tarde (14:00 - 18:00)',
+          franja: 'Tarde',
+          capacidad: 6,
+          disponibilidad: 'Disponible',
+          motivo: 'Cuenta con pizarra acrílica, enchufes individuales y baja ocupación acústica.'
+        },
+        {
+          id: 'esp-2',
+          nombre: 'Cabina Grupal 4',
+          asignatura: 'Historia',
+          sede: 'Sede Central',
+          horario: 'Mañana (08:00 - 13:00)',
+          franja: 'Mañana',
+          capacidad: 4,
+          disponibilidad: 'Disponible',
+          motivo: 'Ubicada junto a la hemeroteca y colección de historia general.'
+        },
+        {
+          id: 'esp-3',
+          nombre: 'Mesa Colaborativa Norte',
+          asignatura: 'Derecho',
+          sede: 'Sede Norte',
+          horario: 'Tarde (14:00 - 18:00)',
+          franja: 'Tarde',
+          capacidad: 8,
+          disponibilidad: 'Pocos cupos',
+          motivo: 'Amplia mesa para expedientes y acceso directo a bases jurídicas.'
+        },
+        {
+          id: 'esp-4',
+          nombre: 'Sala de Lectura Sur',
+          asignatura: 'Literatura',
+          sede: 'Sede Sur',
+          horario: 'Noche (18:00 - 21:00)',
+          franja: 'Noche',
+          capacidad: 10,
+          disponibilidad: 'Disponible',
+          motivo: 'Horario extendido con iluminación cálida y acceso a préstamo nocturno.'
+        }
+      ];
+
+      let reservaActual = null;
+      let recomendacionRechazadaIds = [];
+
+      const tbodyEspacios = document.getElementById('tbody-espacios');
+      const contadorEspacios = document.getElementById('contador-espacios');
+      const reservaDetalle = document.getElementById('reserva-detalle');
+      const iaEstResultado = document.getElementById('ia-est-resultado');
+
+      function renderEspacios() {
+        const asig = document.getElementById('est-asignatura').value;
+        const sede = document.getElementById('est-sede').value;
+        const disp = document.getElementById('est-disponibilidad').value;
+
+        const filtrados = espaciosData.filter((e) => {
+          const okAsig = asig === 'todas' || e.asignatura === asig;
+          const okSede = sede === 'todas' || e.sede === sede;
+          const okDisp = disp === 'todas' || e.disponibilidad === disp;
+          return okAsig && okSede && okDisp;
+        });
+
+        contadorEspacios.textContent = `${filtrados.length} ${filtrados.length === 1 ? 'espacio encontrado' : 'espacios encontrados'}`;
+
+        if (filtrados.length === 0) {
+          tbodyEspacios.innerHTML = '<tr><td colspan="6" class="empty-state">No hay espacios que coincidan con los filtros seleccionados.</td></tr>';
+          return;
+        }
+
+        tbodyEspacios.innerHTML = filtrados.map((e) => {
+          const badgeClass = e.disponibilidad === 'Disponible' ? 'badge-success' : 'badge-warning';
+          return `
+            <tr>
+              <td><strong>${e.nombre}</strong><br><span class="meta-text">Enfoque: ${e.asignatura}</span></td>
+              <td>${e.sede}</td>
+              <td>${e.horario}</td>
+              <td>Hasta ${e.capacidad} personas</td>
+              <td><span class="badge ${badgeClass}">${e.disponibilidad}</span></td>
+              <td>
+                <button type="button" class="btn btn-primary btn-sm" data-reservar-espacio="${e.id}">
+                  Solicitar reserva
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Actualizar pasos visuales de la reserva
+      function actualizarStepper(fase) {
+        const p1 = document.getElementById('paso-seleccion');
+        const p2 = document.getElementById('paso-solicitud');
+        const p3 = document.getElementById('paso-aceptada');
+        [p1, p2, p3].forEach((el) => el.classList.remove('is-current', 'is-done'));
+
+        if (fase === 'inicio') {
+          p1.classList.add('is-current');
+        } else if (fase === 'solicitud') {
+          p1.classList.add('is-done');
+          p2.classList.add('is-current');
+        } else if (fase === 'aceptada') {
+          p1.classList.add('is-done');
+          p2.classList.add('is-done');
+          p3.classList.add('is-done', 'is-current');
+        }
+      }
+
+      function iniciarSolicitudEspacio(idEspacio, origen) {
+        const espacio = espaciosData.find((e) => e.id === idEspacio);
+        if (!espacio) return;
+        reservaActual = { espacio, estado: 'solicitud' };
+        actualizarStepper('solicitud');
+
+        reservaDetalle.innerHTML = `
+          <p><span class="badge badge-warning">Estado: Solicitud pendiente de confirmación</span></p>
+          <p>Has seleccionado <strong>${espacio.nombre}</strong> (${espacio.sede}) en el horario <strong>${espacio.horario}</strong> (origen: ${origen}).</p>
+          <div class="action-row">
+            <button type="button" id="btn-confirmar-reserva" class="btn btn-primary">Confirmar solicitud</button>
+            <button type="button" id="btn-cancelar-reserva" class="btn btn-secondary">Cancelar y elegir otro</button>
+          </div>
+        `;
+
+        document.getElementById('btn-confirmar-reserva').addEventListener('click', () => {
+          reservaActual.estado = 'aceptada';
+          actualizarStepper('aceptada');
+          const codigo = 'BA-' + Math.floor(1000 + Math.random() * 9000);
+          reservaDetalle.innerHTML = `
+            <p><span class="badge badge-success">Estado: Solicitud aceptada</span></p>
+            <p>Tu reserva para <strong>${espacio.nombre}</strong> en <strong>${espacio.sede}</strong> (${espacio.horario}) ha sido aprobada. Código de acceso: <strong>${codigo}</strong>.</p>
+            <div class="action-row">
+              <button type="button" id="btn-liberar-reserva" class="btn btn-secondary btn-sm">Liberar reserva</button>
+            </div>
+          `;
+          anunciar('Solicitud de reserva aceptada con código ' + codigo);
+          document.getElementById('btn-liberar-reserva').addEventListener('click', reiniciarReserva);
+        });
+
+        document.getElementById('btn-cancelar-reserva').addEventListener('click', reiniciarReserva);
+        reservaDetalle.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        anunciar('Solicitud iniciada para ' + espacio.nombre + '. Confirma para completar.');
+      }
+
+      function reiniciarReserva() {
+        reservaActual = null;
+        actualizarStepper('inicio');
+        reservaDetalle.innerHTML = '<p>Reserva cancelada. Puedes elegir otro espacio en cualquier momento.</p>';
+        anunciar('Reserva cancelada.');
+      }
+
+      // Simulación de IA para Estudiantes
+      function generarRecomendacionIA() {
+        const horario = document.getElementById('ia-est-horario').value;
+        const capacidad = parseInt(document.getElementById('ia-est-capacidad').value, 10) || 1;
+        const sede = document.getElementById('ia-est-sede').value;
+
+        const candidatos = espaciosData.filter((e) => !recomendacionRechazadaIds.includes(e.id));
+
+        if (candidatos.length === 0) {
+          iaEstResultado.innerHTML = `
+            <p>Has rechazado todas las sugerencias actuales. Puedes explorar la tabla manualmente o restablecer las sugerencias.</p>
+            <button type="button" id="btn-ia-reset" class="btn btn-secondary btn-sm">Restablecer sugerencias de IA</button>
+          `;
+          document.getElementById('btn-ia-reset').addEventListener('click', () => {
+            recomendacionRechazadaIds = [];
+            generarRecomendacionIA();
+          });
+          return;
+        }
+
+        // Puntaje transparente según criterios del usuario
+        const puntuados = candidatos.map((e) => {
+          let puntos = 0;
+          const razones = [];
+          if (e.franja === horario) { puntos += 3; razones.push(`coincide con tu horario de ${horario.toLowerCase()}`); }
+          if (e.capacidad >= capacidad) { puntos += 2; razones.push(`soporta tu grupo de ${capacidad} persona(s)`); }
+          if (sede === 'cualquiera' || e.sede === sede) { puntos += 2; razones.push(`está en ${e.sede}`); }
+          if (e.disponibilidad === 'Disponible') { puntos += 1; razones.push('tiene disponibilidad inmediata'); }
+          return { espacio: e, puntos, razones };
+        }).sort((a, b) => b.puntos - a.puntos);
+
+        const mejor = puntuados[0];
+        const explicacion = mejor.razones.length > 0
+          ? mejor.razones.join(', ')
+          : 'es la alternativa más cercana disponible actualmente';
+
+        iaEstResultado.innerHTML = `
+          <div class="ai-recommendation-body">
+            <p><strong>Espacio recomendado:</strong> ${mejor.espacio.nombre} — ${mejor.espacio.sede} (${mejor.espacio.horario}, hasta ${mejor.espacio.capacidad} personas).</p>
+            <p class="ai-why"><strong>Por qué esta recomendación:</strong> Se eligió porque ${explicacion}. ${mejor.espacio.motivo}</p>
+            <div class="action-row">
+              <button type="button" id="btn-ia-aceptar" class="btn btn-primary btn-sm">Aceptar y pasar a solicitud</button>
+              <button type="button" id="btn-ia-rechazar" class="btn btn-secondary btn-sm">Rechazar y ver otra opción</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('btn-ia-aceptar').addEventListener('click', () => {
+          iniciarSolicitudEspacio(mejor.espacio.id, 'Recomendación de IA aceptada');
+        });
+
+        document.getElementById('btn-ia-rechazar').addEventListener('click', () => {
+          recomendacionRechazadaIds.push(mejor.espacio.id);
+          generarRecomendacionIA();
+          anunciar('Recomendación rechazada. Buscando alternativa.');
+        });
+      }
+
+      document.getElementById('form-buscar-espacios').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderEspacios();
+      });
+
+      document.getElementById('btn-limpiar-espacios').addEventListener('click', () => {
+        document.getElementById('form-buscar-espacios').reset();
+        renderEspacios();
+      });
+
+      tbodyEspacios.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reservar-espacio]');
+        if (btn) iniciarSolicitudEspacio(btn.dataset.reservarEspacio, 'Selección manual');
+      });
+
+      document.getElementById('btn-ia-recalcular').addEventListener('click', () => {
+        recomendacionRechazadaIds = [];
+        generarRecomendacionIA();
+        anunciar('Recomendación de espacio actualizada.');
+      });
+
+      renderEspacios();
+      generarRecomendacionIA();
+
+      /* ===================================================================
+         SEGMENTO 2: DOCENTES E INVESTIGADORES
+         =================================================================== */
+      const recursosData = [
+        {
+          id: 'rec-1',
+          titulo: 'Transformaciones del espacio público en Lima metropolitana',
+          autor: 'Dra. Elena Mendoza',
+          anio: 2024,
+          periodo: '2023-2026',
+          tematica: 'Historia Urbana',
+          procedencia: 'Repositorio Municipal',
+          identificador: 'DOI: 10.5555/rm-2024-081',
+          sedes: { Central: '3 físicos / PDF abierto', Norte: '1 físico / PDF abierto', Sur: 'Solo PDF abierto' }
+        },
+        {
+          id: 'rec-2',
+          titulo: 'Competencias informacionales y bibliotecas públicas digitales',
+          autor: 'Mg. Carlos Quispe',
+          anio: 2023,
+          periodo: '2023-2026',
+          tematica: 'Educación Digital',
+          procedencia: 'Revista Indexada',
+          identificador: 'ISSN: 2410-8892 (Vol. 12)',
+          sedes: { Central: '2 físicos / Acceso en línea', Norte: 'Acceso en línea', Sur: '1 físico / Acceso en línea' }
+        },
+        {
+          id: 'rec-3',
+          titulo: 'Gestión municipal de redes culturales comunitarias',
+          autor: 'Lic. Sofía Paredes',
+          anio: 2020,
+          periodo: '2018-2022',
+          tematica: 'Políticas Públicas',
+          procedencia: 'Repositorio Municipal',
+          identificador: 'ISBN: 978-612-4091-12-4',
+          sedes: { Central: '4 físicos / PDF abierto', Norte: '2 físicos / PDF abierto', Sur: '2 físicos / PDF abierto' }
+        },
+        {
+          id: 'rec-4',
+          titulo: 'Catálogo comentado de actas vecinales del siglo XIX',
+          autor: 'Dr. Raúl Villena',
+          anio: 2015,
+          periodo: 'antes-2018',
+          tematica: 'Patrimonio Documental',
+          procedencia: 'Fondo Histórico',
+          identificador: 'Signatura: FH-1884-019',
+          sedes: { Central: '1 ejemplar de consulta en sala', Norte: 'Microfilm digitalizado', Sur: 'No disponible' }
+        }
+      ];
+
+      const referenciasGuardadas = new Set();
+      const comparados = new Set();
+      const iaDocRechazados = new Set();
+
+      const listaRecursos = document.getElementById('lista-recursos');
+      const contadorRecursos = document.getElementById('contador-recursos');
+      const listaGuardadas = document.getElementById('lista-guardadas');
+      const contadorGuardadas = document.getElementById('contador-guardadas');
+      const contenedorComparador = document.getElementById('contenedor-comparador');
+      const iaDocSugerencias = document.getElementById('ia-doc-sugerencias');
+
+      function renderRecursos() {
+        const q = document.getElementById('doc-query').value.trim().toLowerCase();
+        const autor = document.getElementById('doc-autor').value.trim().toLowerCase();
+        const fecha = document.getElementById('doc-fecha').value;
+        const tematica = document.getElementById('doc-tematica').value;
+        const procedencia = document.getElementById('doc-procedencia').value;
+
+        const filtrados = recursosData.filter((r) => {
+          const okQ = !q || r.titulo.toLowerCase().includes(q) || r.tematica.toLowerCase().includes(q);
+          const okAutor = !autor || r.autor.toLowerCase().includes(autor);
+          const okFecha = fecha === 'todas' || r.periodo === fecha;
+          const okTem = tematica === 'todas' || r.tematica === tematica;
+          const okProc = procedencia === 'todas' || r.procedencia === procedencia;
+          return okQ && okAutor && okFecha && okTem && okProc;
+        });
+
+        contadorRecursos.textContent = `${filtrados.length} ${filtrados.length === 1 ? 'recurso' : 'recursos'}`;
+
+        if (filtrados.length === 0) {
+          listaRecursos.innerHTML = '<p class="empty-state">No se encontraron recursos académicos con estos criterios.</p>';
+          return;
+        }
+
+        listaRecursos.innerHTML = filtrados.map((r) => {
+          const guardado = referenciasGuardadas.has(r.id);
+          const enComp = comparados.has(r.id);
+          return `
+            <article class="resource-item">
+              <div class="resource-meta">
+                <span class="badge badge-neutral">${r.tematica}</span>
+                <span class="badge badge-info">${r.procedencia}</span>
+                <span class="meta-text">Año: ${r.anio}</span>
+              </div>
+              <h3 class="resource-title">${r.titulo}</h3>
+              <p class="resource-author"><strong>Autoría:</strong> ${r.autor} · <span class="meta-text">${r.identificador}</span></p>
+              <div class="action-row">
+                <button type="button" class="btn btn-primary btn-sm" data-guardar-ref="${r.id}" aria-pressed="${guardado}">
+                  ${guardado ? 'Referencia guardada' : 'Guardar referencia'}
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" data-comparar-ref="${r.id}" aria-pressed="${enComp}">
+                  ${enComp ? 'Quitar del comparador' : 'Comparar sedes'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderGuardadas() {
+        contadorGuardadas.textContent = `${referenciasGuardadas.size} guardadas`;
+        if (referenciasGuardadas.size === 0) {
+          listaGuardadas.innerHTML = '<li class="empty-state">Aún no has guardado referencias. Usa el botón «Guardar referencia» en cualquier recurso.</li>';
+          return;
+        }
+
+        listaGuardadas.innerHTML = Array.from(referenciasGuardadas).map((id) => {
+          const r = recursosData.find((item) => item.id === id);
+          return `
+            <li class="saved-item">
+              <div>
+                <strong>${r.autor} (${r.anio}).</strong> <em>${r.titulo}</em>. ${r.procedencia}. (${r.identificador})
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" data-quitar-guardada="${r.id}" aria-label="Quitar referencia ${r.titulo}">
+                Quitar
+              </button>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function renderComparador() {
+        if (comparados.size === 0) {
+          contenedorComparador.innerHTML = '<p class="empty-state">Selecciona «Comparar sedes» en uno o más recursos para contrastar ejemplares físicos y acceso digital.</p>';
+          return;
+        }
+
+        const filas = Array.from(comparados).map((id) => {
+          const r = recursosData.find((item) => item.id === id);
+          return `
+            <tr>
+              <th scope="row">${r.titulo}</th>
+              <td>${r.sedes.Central}</td>
+              <td>${r.sedes.Norte}</td>
+              <td>${r.sedes.Sur}</td>
+            </tr>
+          `;
+        }).join('');
+
+        contenedorComparador.innerHTML = `
+          <table class="data-table compact-table">
+            <caption class="sr-only">Comparación de disponibilidad de recursos académicos entre sedes</caption>
+            <thead>
+              <tr>
+                <th scope="col">Recurso</th>
+                <th scope="col">Sede Central</th>
+                <th scope="col">Sede Norte</th>
+                <th scope="col">Sede Sur</th>
+              </tr>
+            </thead>
+            <tbody>${filas}</tbody>
+          </table>
+        `;
+      }
+
+      function renderIADocentes() {
+        const tema = document.getElementById('ia-doc-tema').value;
+        const sugeridos = recursosData.filter((r) => !iaDocRechazados.has(r.id) && (r.tematica === tema || r.procedencia === 'Repositorio Municipal'));
+
+        if (sugeridos.length === 0) {
+          iaDocSugerencias.innerHTML = `
+            <p>No quedan sugerencias sin revisar para este tema.</p>
+            <button type="button" id="btn-ia-doc-reset" class="btn btn-secondary btn-sm">Restaurar sugerencias rechazadas</button>
+          `;
+          document.getElementById('btn-ia-doc-reset').addEventListener('click', () => {
+            iaDocRechazados.clear();
+            renderIADocentes();
+          });
+          return;
+        }
+
+        iaDocSugerencias.innerHTML = sugeridos.map((r) => `
+          <article class="ai-suggestion-item">
+            <p><strong>${r.titulo}</strong> — ${r.autor} (${r.anio})</p>
+            <p class="ai-why"><strong>Fuente verificable:</strong> ${r.procedencia} · ${r.identificador}</p>
+            <details class="verify-details">
+              <summary>Verificar referencia y disponibilidad por sede</summary>
+              <p>Cita sugerida: ${r.autor} (${r.anio}). <em>${r.titulo}</em>. ${r.procedencia}. ${r.identificador}.</p>
+              <p>Sede Central: ${r.sedes.Central} | Sede Norte: ${r.sedes.Norte}</p>
+            </details>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary btn-sm" data-guardar-ref="${r.id}">Guardar referencia</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-rechazar-ia-doc="${r.id}">Rechazar sugerencia</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('form-buscar-recursos').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderRecursos();
+      });
+
+      document.getElementById('btn-limpiar-recursos').addEventListener('click', () => {
+        document.getElementById('form-buscar-recursos').reset();
+        renderRecursos();
+      });
+
+      document.getElementById('panel-docentes').addEventListener('click', (e) => {
+        const btnGuardar = e.target.closest('[data-guardar-ref]');
+        if (btnGuardar) {
+          const id = btnGuardar.dataset.guardarRef;
+          if (referenciasGuardadas.has(id)) {
+            referenciasGuardadas.delete(id);
+            anunciar('Referencia eliminada de tu lista.');
+          } else {
+            referenciasGuardadas.add(id);
+            anunciar('Referencia guardada correctamente.');
+          }
+          renderRecursos();
+          renderGuardadas();
+        }
+
+        const btnQuitar = e.target.closest('[data-quitar-guardada]');
+        if (btnQuitar) {
+          referenciasGuardadas.delete(btnQuitar.dataset.quitarGuardada);
+          renderRecursos();
+          renderGuardadas();
+        }
+
+        const btnComp = e.target.closest('[data-comparar-ref]');
+        if (btnComp) {
+          const id = btnComp.dataset.compararRef;
+          if (comparados.has(id)) comparados.delete(id);
+          else comparados.add(id);
+          renderRecursos();
+          renderComparador();
+        }
+
+        const btnRechazarIA = e.target.closest('[data-rechazar-ia-doc]');
+        if (btnRechazarIA) {
+          iaDocRechazados.add(btnRechazarIA.dataset.rechazarIaDoc);
+          renderIADocentes();
+          anunciar('Sugerencia académica descartada.');
+        }
+      });
+
+      document.getElementById('btn-limpiar-comparador').addEventListener('click', () => {
+        comparados.clear();
+        renderRecursos();
+        renderComparador();
+      });
+
+      document.getElementById('btn-ia-doc-actualizar').addEventListener('click', () => {
+        iaDocRechazados.clear();
+        renderIADocentes();
+        anunciar('Sugerencias académicas actualizadas.');
+      });
+
+      renderRecursos();
+      renderGuardadas();
+      renderComparador();
+      renderIADocentes();
+
+      /* ===================================================================
+         SEGMENTO 3: ACTIVIDADES CULTURALES Y ASISTENTE DE VOZ
+         =================================================================== */
+      const actividadesData = [
+        {
+          id: 'act-1',
+          titulo: 'Club de lectura: Narrativa Latinoamericana',
+          sede: 'Sede Central',
+          horario: 'Jueves, 17:30 - 19:00',
+          cupos: 8,
+          requisitos: 'Actividad abierta para mayores de 15 años. No es obligatorio haber terminado el libro del mes.',
+          palabrasClave: ['club', 'lectura', 'tarde', 'libro', 'central'],
+          colorFondo: '#E0ECFF',
+          colorTrazo: '#1B365D',
+          altImagen: 'Ilustración de un libro abierto representando el club de lectura'
+        },
+        {
+          id: 'act-2',
+          titulo: 'Taller de escritura creativa vecinal',
+          sede: 'Sede Norte',
+          horario: 'Martes, 16:00 - 18:00',
+          cupos: 5,
+          requisitos: 'Traer cuaderno o dispositivo personal. Cupos limitados por orden de confirmación.',
+          palabrasClave: ['taller', 'escritura', 'norte', 'creativa'],
+          colorFondo: '#FEF3C7',
+          colorTrazo: '#92400E',
+          altImagen: 'Ilustración de una libreta y lápiz representando el taller de escritura'
+        },
+        {
+          id: 'act-3',
+          titulo: 'Cineforo familiar: Cine peruano contemporáneo',
+          sede: 'Sede Sur',
+          horario: 'Sábado, 11:00 - 13:00',
+          cupos: 14,
+          requisitos: 'Apto para todo público. Menores de 12 años deben asistir acompañados de un adulto.',
+          palabrasClave: ['cine', 'familia', 'fin de semana', 'sábado', 'sur'],
+          colorFondo: '#DCFCE7',
+          colorTrazo: '#166534',
+          altImagen: 'Ilustración de una claqueta de cine representando el cineforo familiar'
+        }
+      ];
+
+      const gridActividades = document.getElementById('grid-actividades');
+      const contadorActividades = document.getElementById('contador-actividades');
+      const panelConfirmar = document.getElementById('panel-confirmar-inscripcion');
+
+      function crearIlustracionActividad(act) {
+        return `
+          <figure class="activity-media" style="background-color: ${act.colorFondo};">
+            <svg viewBox="0 0 120 72" width="120" height="72" role="img" aria-label="${act.altImagen}">
+              <rect x="18" y="14" width="38" height="44" rx="4" fill="#FFFFFF" stroke="${act.colorTrazo}" stroke-width="3"/>
+              <rect x="64" y="14" width="38" height="44" rx="4" fill="#FFFFFF" stroke="${act.colorTrazo}" stroke-width="3"/>
+              <line x1="26" y1="26" x2="48" y2="26" stroke="${act.colorTrazo}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="26" y1="36" x2="48" y2="36" stroke="${act.colorTrazo}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="72" y1="26" x2="94" y2="26" stroke="${act.colorTrazo}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="72" y1="36" x2="88" y2="36" stroke="${act.colorTrazo}" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </figure>
+        `;
+      }
+
+      function renderActividades() {
+        const q = document.getElementById('cult-query').value.trim().toLowerCase();
+        const sede = document.getElementById('cult-sede').value;
+
+        const filtradas = actividadesData.filter((a) => {
+          const okQ = !q || a.titulo.toLowerCase().includes(q) || a.palabrasClave.some((p) => p.includes(q));
+          const okSede = sede === 'todas' || a.sede === sede;
+          return okQ && okSede;
+        });
+
+        contadorActividades.textContent = `${filtradas.length} ${filtradas.length === 1 ? 'actividad' : 'actividades'}`;
+
+        if (filtradas.length === 0) {
+          gridActividades.innerHTML = '<p class="empty-state">No hay actividades que coincidan con tu búsqueda.</p>';
+          return;
+        }
+
+        gridActividades.innerHTML = filtradas.map((a) => `
+          <article class="activity-card">
+            ${crearIlustracionActividad(a)}
+            <div class="activity-body">
+              <div class="resource-meta">
+                <span class="badge badge-neutral">${a.sede}</span>
+                <span class="badge ${a.cupos > 0 ? 'badge-success' : 'badge-warning'}">
+                  ${a.cupos > 0 ? a.cupos + ' cupos disponibles' : 'Sin cupos'}
+                </span>
+              </div>
+              <h3 class="resource-title">${a.titulo}</h3>
+              <p class="meta-text"><strong>Horario:</strong> ${a.horario}</p>
+
+              <details class="req-details">
+                <summary>Ver requisitos de inscripción</summary>
+                <p>${a.requisitos}</p>
+              </details>
+
+              <button type="button" class="btn btn-primary btn-block" data-inscribir-act="${a.id}" ${a.cupos === 0 ? 'disabled' : ''}>
+                Inscribirse
+              </button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function mostrarConfirmacionInscripcion(idActividad, origen) {
+        const act = actividadesData.find((a) => a.id === idActividad);
+        if (!act || act.cupos <= 0) return;
+
+        panelConfirmar.hidden = false;
+        panelConfirmar.innerHTML = `
+          <h3>Confirmar inscripción (${origen})</h3>
+          <p>Estás por inscribirte en <strong>${act.titulo}</strong> — ${act.sede} (${act.horario}).</p>
+          <p class="meta-text"><strong>Requisitos:</strong> ${act.requisitos}</p>
+          <div class="form-group">
+            <label for="inscripcion-nombre">Tu nombre completo</label>
+            <input type="text" id="inscripcion-nombre" placeholder="Ej. Ana Torres" required>
+          </div>
+          <div class="action-row">
+            <button type="button" id="btn-confirmar-inscripcion-final" class="btn btn-primary">Confirmar cupo</button>
+            <button type="button" id="btn-cancelar-inscripcion-final" class="btn btn-secondary">Cancelar</button>
+          </div>
+        `;
+
+        panelConfirmar.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        document.getElementById('btn-confirmar-inscripcion-final').addEventListener('click', () => {
+          const nombre = document.getElementById('inscripcion-nombre').value.trim();
+          if (!nombre) {
+            anunciar('Por favor, ingresa tu nombre para confirmar la inscripción.');
+            document.getElementById('inscripcion-nombre').focus();
+            return;
+          }
+          act.cupos -= 1;
+          renderActividades();
+          panelConfirmar.innerHTML = `
+            <p><span class="badge badge-success">Inscripción confirmada</span></p>
+            <p>¡Listo, <strong>${nombre}</strong>! Tu cupo en <strong>${act.titulo}</strong> (${act.horario}) quedó reservado.</p>
+          `;
+          anunciar('Inscripción confirmada en ' + act.titulo);
+        });
+
+        document.getElementById('btn-cancelar-inscripcion-final').addEventListener('click', () => {
+          panelConfirmar.hidden = true;
+          anunciar('Inscripción cancelada.');
+        });
+      }
+
+      document.getElementById('form-buscar-actividades').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderActividades();
+      });
+
+      document.getElementById('btn-limpiar-actividades').addEventListener('click', () => {
+        document.getElementById('form-buscar-actividades').reset();
+        renderActividades();
+      });
+
+      gridActividades.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-inscribir-act]');
+        if (btn) mostrarConfirmacionInscripcion(btn.dataset.inscribirAct, 'Selección directa');
+      });
+
+      // Simulación del Asistente de Voz con control total del usuario
+      const btnMicrofono = document.getElementById('btn-microfono');
+      const estadoMicrofono = document.getElementById('estado-microfono');
+      const vozEjemplos = document.getElementById('voz-ejemplos');
+      const vozTranscripcion = document.getElementById('voz-transcripcion');
+      const vozRespuesta = document.getElementById('voz-respuesta');
+      let micActivo = false;
+
+      btnMicrofono.addEventListener('click', () => {
+        micActivo = !micActivo;
+        btnMicrofono.setAttribute('aria-pressed', String(micActivo));
+        btnMicrofono.textContent = micActivo ? 'Desactivar micrófono' : 'Activar micrófono (Simulación)';
+        estadoMicrofono.textContent = micActivo ? 'Micrófono activo (escuchando simulación)' : 'Micrófono desactivado';
+        estadoMicrofono.className = micActivo ? 'badge badge-success' : 'badge badge-neutral';
+        vozEjemplos.hidden = !micActivo;
+        anunciar(micActivo ? 'Micrófono simulado activado.' : 'Micrófono desactivado.');
+      });
+
+      vozEjemplos.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-frase]');
+        if (!chip) return;
+        vozTranscripcion.value = chip.dataset.frase;
+        interpretarComandoVoz();
+      });
+
+      function interpretarComandoVoz() {
+        const texto = vozTranscripcion.value.trim().toLowerCase();
+        if (!texto) {
+          vozRespuesta.innerHTML = '<p>Escribe o selecciona una instrucción para recibir una recomendación.</p>';
+          return;
+        }
+
+        const coincidencia = actividadesData.find((a) =>
+          a.palabrasClave.some((p) => texto.includes(p))
+        ) || actividadesData[0];
+
+        vozRespuesta.innerHTML = `
+          <p><strong>Interpretación:</strong> «${vozTranscripcion.value.trim()}»</p>
+          <p><strong>Recomendación cultural:</strong> ${coincidencia.titulo} (${coincidencia.sede}, ${coincidencia.horario} — ${coincidencia.cupos} cupos).</p>
+          <p class="ai-why">Puedes corregir el texto arriba si no es lo que buscabas, o continuar hacia la pantalla de confirmación.</p>
+          <div class="action-row">
+            <button type="button" id="btn-voz-confirmar" class="btn btn-primary btn-sm">Revisar y confirmar inscripción</button>
+          </div>
+        `;
+
+        document.getElementById('btn-voz-confirmar').addEventListener('click', () => {
+          mostrarConfirmacionInscripcion(coincidencia.id, 'Asistente de voz');
+        });
+        anunciar('El asistente de voz recomienda ' + coincidencia.titulo);
+      }
+
+      document.getElementById('btn-voz-interpretar').addEventListener('click', interpretarComandoVoz);
+
+      // Alertas de actividades
+      document.getElementById('form-alertas').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const correo = document.getElementById('alerta-correo').value.trim();
+        const feedback = document.getElementById('alerta-feedback');
+        if (!correo) {
+          feedback.textContent = 'Ingresa un correo electrónico o teléfono válido para activar las alertas.';
+          feedback.className = 'feedback-msg is-error';
+          return;
+        }
+        feedback.textContent = `Alertas activadas para ${correo}. Puedes darte de baja en cualquier momento.`;
+        feedback.className = 'feedback-msg is-success';
+        anunciar('Alertas de actividades activadas.');
+      });
+
+      renderActividades();
+    })();
+  </script>
+</body>
+</html>
